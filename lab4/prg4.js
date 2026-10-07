@@ -19,9 +19,7 @@ app.get("/api/products", (req, res) => {
     });
 });
 
-// Query string route: must come BEFORE the dynamic /:id route,
-// otherwise "query" would be treated as an id.
-// Example: /api/products/query?search=phone&limit=3
+// Query string: must be BEFORE the dynamic /:id route
 app.get("/api/products/query", (req, res) => {
     const { search, limit } = req.query;
 
@@ -38,14 +36,6 @@ app.get("/api/products/query", (req, res) => {
 
     if (limit) {
         sortedProducts = sortedProducts.slice(0, Number(limit));
-    }
-
-    if (sortedProducts.length < 1) {
-        return res.status(200).json({
-            status: true,
-            count: 0,
-            data: []
-        });
     }
 
     res.status(200).json({
@@ -74,7 +64,7 @@ app.get("/api/products/:id", (req, res) => {
     }
 });
 
-// 404 handler: always after all routes
+// 404 handler: after all routes
 app.use((req, res) => {
     res.status(404).send("Route not found");
 });

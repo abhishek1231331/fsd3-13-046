@@ -93,3 +93,6 @@ rating:4.5,
 review:200}```
 
 
+# express 
+1.create project folder
+2. goto project and open termin
